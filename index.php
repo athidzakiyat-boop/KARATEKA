@@ -3,10 +3,7 @@ session_start();
 //error_reporting(0);
 
 if (isset($_SESSION['login']) && $_SESSION['login'] === true) {
-  if (isset($_SESSION['admin'])) {
-    header("location: ./admin");
-    exit;
-  } elseif (isset($_SESSION['senpai'])) {
+  if (isset($_SESSION['senpai'])) {
     header("location: ./senpai");
     exit;
   } elseif (isset($_SESSION['atlet'])) {
@@ -35,13 +32,7 @@ if (isset($_POST['clogin'])) {
     $_SESSION['nama'] = $data['nama'] ?: $data['user'];
     $_SESSION['role'] = $role;
 
-    if ($role == "admin") {
-      $_SESSION['admin'] = true;
-      $_SESSION['admin_id'] = $data['id'];
-      $_SESSION['admin_user'] = $data['nama'] ?: $data['user'];
-      header("location: ./admin");
-      exit;
-    } elseif ($role == "senpai") {
+    if ($role == "senpai") {
       $_SESSION['senpai'] = true;
       $_SESSION['senpai_id'] = $data['id'];
       $_SESSION['senpai_user'] = $data['nama'] ?: $data['user'];
