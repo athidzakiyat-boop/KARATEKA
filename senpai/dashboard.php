@@ -139,7 +139,7 @@ $namaSenpai    = $_SESSION['senpai_user'] ?? ($_SESSION['user'] ?? 'Senpai');
                         <i class="bi bi-plus-lg"></i> Tambah Pengumuman
                       </a>
                       <a href="./?page=pengumuman" class="btn btn-outline-secondary">
-                        <i class="bi bi-list-ul"></i> Kelola Pengumuman
+                        <i class="bi bi-list-ul"></i> Pengumuman
                       </a>
                       <a href="./?page=presensi" class="btn btn-outline-success">
                         <i class="bi bi-clipboard-check"></i> Input Presensi Atlet

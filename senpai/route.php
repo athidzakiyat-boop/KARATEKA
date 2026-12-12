@@ -20,9 +20,12 @@ switch ($p) {
     case 'data_senpai':
         require_once 'data_senpai.php';
         break;
+    case 'data_atlet':
+        require_once 'data_atlet.php';
+        break;
+
     default:
         require_once 'dashboard.php';
         break;
 }
 ?>
-S

@@ -1,16 +1,26 @@
 <?php
-// Proses simpan presensi manual
-if (isset($_POST['csimpan'])) {
-    $nama   = trim($_POST['tnama'] ?? '');
-    $sabuk  = trim($_POST['tsabuk'] ?? '');
-    $status = $_POST['tstatus'] ?? 'Hadir';
+// Ambil daftar atlet yang sudah terdaftar di tabel users
+$daftarAtlet = $db->getWhere("users", ['role' => 'atlet']);
 
-    if ($nama !== '' && $sabuk !== '') {
-        $db->insert("presensi_latihan", [
-            'nama_atlet' => $nama,
-            'sabuk'      => $sabuk,
-            'status'     => $status
-        ]);
+// Proses simpan presensi dari pilihan dropdown atlet
+if (isset($_POST['csimpan'])) {
+    $atletId = (int)($_POST['tatlet'] ?? 0);
+    $tanggal = $_POST['ttanggal'] ?? date('Y-m-d');
+    $status  = $_POST['tstatus'] ?? 'Hadir';
+
+    if ($atletId > 0) {
+        $atlet = $db->get("users", ['id' => $atletId]);
+        $nama  = !empty($atlet['nama']) ? $atlet['nama'] : ($atlet['user'] ?? '');
+        $sabuk = $atlet['sabuk'] ?? '-';
+
+        if ($nama !== '') {
+            $db->insert("presensi_latihan", [
+                'nama_atlet' => $nama,
+                'sabuk'      => $sabuk,
+                'tanggal'    => $tanggal,
+                'status'     => $status
+            ]);
+        }
     }
     echo "<script>window.location.assign('./?page=presensi');</script>";
     exit;
@@ -89,13 +99,29 @@ $dataPresensi = $db->sql("SELECT * FROM presensi_latihan ORDER BY id DESC");
                         <tr>
                           <td style="width: 220px;">Nama Atlet</td>
                           <td>
-                            <input type="text" name="tnama" class="form-control" placeholder="ketik nama atlet" required>
+                            <select name="tatlet" id="pilih_atlet" class="form-select" required onchange="isiSabuk()">
+                              <option value="">-- Pilih Nama Atlet --</option>
+                              <?php foreach ($daftarAtlet as $a): 
+                                $namaTampil = !empty($a['nama']) ? $a['nama'] : $a['user'];
+                                $sabukAtlet = $a['sabuk'] ?? '-';
+                              ?>
+                                <option value="<?= (int)$a['id'] ?>" data-sabuk="<?= htmlspecialchars($sabukAtlet) ?>">
+                                  <?= htmlspecialchars($namaTampil) ?>
+                                </option>
+                              <?php endforeach; ?>
+                            </select>
                           </td>
                         </tr>
                         <tr>
                           <td>Tingkatan Sabuk</td>
                           <td>
-                            <input type="text" name="tsabuk" class="form-control" placeholder="Contoh: Coklat" required>
+                            <input type="text" id="tampil_sabuk" class="form-control" placeholder="Otomatis terisi sesuai atlet yang dipilih" readonly>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Tanggal</td>
+                          <td>
+                            <input type="date" name="ttanggal" class="form-control" value="<?= date('Y-m-d') ?>" readonly>
                           </td>
                         </tr>
                         <tr>
@@ -136,6 +162,7 @@ $dataPresensi = $db->sql("SELECT * FROM presensi_latihan ORDER BY id DESC");
                             <th style="width: 60px;">No</th>
                             <th>Nama</th>
                             <th>Tingkatan Sabuk</th>
+                            <th>Tanggal</th>
                             <th>Status Kehadiran</th>
                             <th style="width: 80px;">Opsi</th>
                           </tr>
@@ -155,6 +182,7 @@ $dataPresensi = $db->sql("SELECT * FROM presensi_latihan ORDER BY id DESC");
                               <td><?= $no ?></td>
                               <td><?= htmlspecialchars($d['nama_atlet']) ?></td>
                               <td><?= htmlspecialchars($d['sabuk']) ?></td>
+                              <td><?= htmlspecialchars($d['tanggal'] ?? '-') ?></td>
                               <td><span class="badge text-bg-<?= $badge ?>"><?= htmlspecialchars($d['status']) ?></span></td>
                               <td>
                                 <a href="./?page=presensi&hapus=<?= (int)$d['id'] ?>" onclick="return confirm('Hapus data presensi ini?')" class="btn btn-danger btn-sm">
@@ -165,7 +193,7 @@ $dataPresensi = $db->sql("SELECT * FROM presensi_latihan ORDER BY id DESC");
                             <?php
                           }
                           if ($no == 0) {
-                            echo "<tr><td colspan='5' class='text-center text-muted'>Belum ada data presensi.</td></tr>";
+                            echo "<tr><td colspan='6' class='text-center text-muted'>Belum ada data presensi.</td></tr>";
                           }
                           ?>
                         </tbody>
@@ -184,3 +212,11 @@ $dataPresensi = $db->sql("SELECT * FROM presensi_latihan ORDER BY id DESC");
         </div>
         <!--end::App Content-->
       </main>
+
+<script>
+function isiSabuk() {
+  const select = document.getElementById('pilih_atlet');
+  const sabuk  = select.options[select.selectedIndex].getAttribute('data-sabuk') || '';
+  document.getElementById('tampil_sabuk').value = sabuk;
+}
+</script>

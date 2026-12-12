@@ -8,7 +8,7 @@ if (!isset($_SESSION['senpai'])) {
   exit;
 }
 require_once '../config.php';
-require_once '../auth.php';
+
 $db = new Database();
 $namaSenpai = $_SESSION['senpai_user'] ?? ($_SESSION['user'] ?? 'Senpai');
 $page = $_GET['page'] ?? 'dashboard';
@@ -112,6 +112,12 @@ $page = $_GET['page'] ?? 'dashboard';
                   <i class="nav-icon bi bi-person-badge"></i>
                   <p>Data Senpai</p>
                 </a>
+                <li class="nav-item">
+                <a href="./?page=data_atlet" class="nav-link <?= $page == 'data_atlet' ? 'active' : '' ?>">
+                  <i class="nav-icon bi bi-people"></i>
+                  <p>Data Atlet</p>
+                </a>
+              </li>
               </li>
               <li class="nav-item">
                 <a href="./?page=pengumuman" class="nav-link <?= in_array($page, ['pengumuman', 'tambah-pengumuman', 'edit-pengumuman']) ? 'active' : '' ?>">
