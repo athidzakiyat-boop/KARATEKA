@@ -9,7 +9,7 @@ switch ($p) {
         require_once 'form-pengumuman.php';
         break;
     case 'edit-pengumuman':
-        require_once 'form-pengumuman.php';
+        require_once 'edit-pengumuman.php';
         break;
     case 'hapus-pengumuman':
         require_once 'del-pengumuman.php';
@@ -23,9 +23,14 @@ switch ($p) {
     case 'data_atlet':
         require_once 'data_atlet.php';
         break;
-
-    default:
+    case 'lihat-tanggapan';
+        require_once 'lihat-tanggapan.php';
+        break;
+        default:
         require_once 'dashboard.php';
+        break;
+    case 'kas':
+        require_once 'kas.php';
         break;
 }
 ?>

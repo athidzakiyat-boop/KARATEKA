@@ -17,5 +17,8 @@ switch ($p) {
     case 'tanggapi-pengumuman':
         require_once 'tanggapi-pengumuman.php';
         break;
+    case 'kas':
+        require_once 'kas.php';
+        break;
 }
 ?>

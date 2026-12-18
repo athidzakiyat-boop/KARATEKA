@@ -1,14 +1,15 @@
 <?php
-$userId        = (int)($_SESSION['atlet_id'] ?? 0);
-$namaAtlet     = $_SESSION['atlet_user'] ?? ($_SESSION['user'] ?? 'Atlet');
-$profilAtlet   = $db->get("users", ['id' => $userId]);
-$namaLengkap   = !empty($profilAtlet['nama']) ? $profilAtlet['nama'] : $namaAtlet;
-$sabukAtlet    = $profilAtlet['sabuk'] ?? 'Putih (Kyu 10)';
+//error_reporting(0)
+$userId =(int)($_SESSION['atlet_id'] ?? 0);
+$namaAtlet = $_SESSION['atlet_user'] ?? ($_SESSION['user'] ?? 'Atlet');
+$profilAtlet= $db->get("users", ['id' => $userId]);
+$namaLengkap= !empty($profilAtlet['nama']) ? $profilAtlet['nama'] : $namaAtlet;
+$sabukAtlet= $profilAtlet['sabuk'] ?? 'Putih (Kyu 10)';
 
 $jmlPengumuman = count($db->show("pengumuman"));
-$jmlKomentar   = $db->countWhere("pengumuman_komentar", ['user_id' => $userId]);
-$jmlLike       = $db->countWhere("pengumuman_like", ['user_id' => $userId]);
-$jmlHadir      = $db->countWhere("presensi_latihan", ['nama_atlet' => $namaLengkap, 'status' => 'Hadir']);
+$jmlKomentar= $db->countWhere("pengumuman_komentar", ['user_id' => $userId]);
+$jmlLike = $db->countWhere("pengumuman_like", ['user_id' => $userId]);
+$jmlHadir = $db->countWhere("presensi_latihan", ['nama_atlet' => $namaLengkap, 'status' => 'Hadir']);
 ?>
       <!--begin::App Main-->
       <main class="app-main">
@@ -141,7 +142,8 @@ $jmlHadir      = $db->countWhere("presensi_latihan", ['nama_atlet' => $namaLengk
                   </div>
                   <!-- /.card-header -->
                   <div class="card-body">
-                    Anda login sebagai Atlet Karate
+                    Anda login sebagai Atlet Karate, 
+                    <b>jangan lupa untuk membayar KAS BULANAN</b>
                     <div class="mt-3 d-flex flex-wrap gap-2">
                       <a href="./?page=pengumuman" class="btn btn-primary">
                         <i class="bi bi-megaphone"></i> Lihat Pengumuman
